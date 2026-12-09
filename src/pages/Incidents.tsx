@@ -35,6 +35,7 @@ import { CHART_COLORS, TONE_STYLES } from '@/lib/theme';
 import { formatDate, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Incident } from '@/data/types';
+import { BodyInjuryExplorer } from '@/components/anatomy/BodyInjuryExplorer';
 
 const INCIDENT_TYPES = [
   'First Aid',
@@ -211,6 +212,20 @@ export function Incidents() {
           target={{ label: `≤ ${settings.target.ltifr}`, met: corporate.ltifr <= settings.target.ltifr }}
         />
       </div>
+
+      <Card className="print-page">
+        <CardHeader>
+          <div>
+            <CardTitle>Body Injury Map</CardTitle>
+            <p className="mt-0.5 text-xs text-ink-500">
+              Front and back medical illustrations with injury counts. Select a count to filter incident records.
+            </p>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <BodyInjuryExplorer incidents={rows} unitCode={unitCode} onOpenIncident={setSelected} />
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="print-page">

@@ -109,6 +109,10 @@ export interface Incident {
   immediateAction: string;
   rootCause: string;
   injuryPart: string | null;
+    /** Optional multi-region injury details; injuryPart remains the legacy field. */
+    injuryParts?: string[] | null;
+    /** Optional anatomical map node ids for exact body locations. */
+    injuryLocationIds?: string[] | null;
   lostDays: number;
   reportedById: string;
   reportedByName: string;
